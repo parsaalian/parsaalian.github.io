@@ -1,0 +1,35 @@
+<figure class="viz-win">
+  <div class="viz-bar tint-butter"><span>flakidock</span></div>
+  <svg viewBox="0 0 280 164" role="img" aria-label="The same Dockerfile builds, then fails, then builds again over nine months without any change; FlakiDock reads the error, retrieves similar fixes, patches the file with an LLM and rebuilds until it passes.">
+    <g class="viz-mono">
+      <rect class="code" x="10" y="10" width="172" height="50" rx="2"/>
+      <rect class="patch" x="12" y="28" width="168" height="12"/>
+      <text x="16" y="24">FROM python:3.8-slim</text>
+      
+      <text x="16" y="37" class="hot-text">RUN pip install flask==2.3</text>
+      <text x="16" y="50">RUN apt-get install curl</text>
+    </g>
+    <g class="viz-serif">
+      <text x="190" y="24">Unchanged for</text>
+      <text x="190" y="38">months, until</text>
+      <text x="190" y="52">the repair.</text>
+    </g>
+    <g class="viz-head"><text x="10" y="74">BUILDS OVER NINE MONTHS</text></g>
+    <g class="builds">
+      <g><rect class="pass" x="10" y="80" width="36" height="22" rx="2"/><path class="glyph" d="M22 91 l4 4 l8 -8"/></g>
+      <g><rect class="pass" x="52" y="80" width="36" height="22" rx="2"/><path class="glyph" d="M64 91 l4 4 l8 -8"/></g>
+      <g><rect class="fail" x="94" y="80" width="36" height="22" rx="2"/><path class="glyph" d="M107 86 l10 10 M117 86 l-10 10"/></g>
+      <g><rect class="pass" x="136" y="80" width="36" height="22" rx="2"/><path class="glyph" d="M148 91 l4 4 l8 -8"/></g>
+      <g><rect class="fail" x="178" y="80" width="36" height="22" rx="2"/><path class="glyph" d="M191 86 l10 10 M201 86 l-10 10"/></g>
+      <g><rect class="fail" x="220" y="80" width="36" height="22" rx="2"/><path class="glyph" d="M233 86 l10 10 M243 86 l-10 10"/></g>
+    </g>
+    <g class="viz-head"><text x="10" y="118">REPAIR LOOP</text></g>
+    <g class="viz-mono chips">
+      <g><rect x="10" y="124" width="54" height="20" rx="2"/><text x="37" y="137">error log</text></g>
+      <g><path class="arrow" d="M66 134h8"/><rect x="76" y="124" width="64" height="20" rx="2"/><text x="108" y="137">similar fix</text></g>
+      <g><path class="arrow" d="M142 134h8"/><rect x="152" y="124" width="56" height="20" rx="2"/><text x="180" y="137">LLM patch</text></g>
+      <g><path class="arrow" d="M210 134h8"/><rect class="pass" x="220" y="124" width="52" height="20" rx="2"/><text x="246" y="137">rebuild</text></g>
+      <path class="arrow loop" d="M246 146v8h-66v-8"/>
+    </g>
+  </svg>
+</figure>

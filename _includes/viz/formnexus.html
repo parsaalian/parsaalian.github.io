@@ -1,0 +1,37 @@
+<figure class="viz-win">
+  <div class="viz-bar tint-peach"><span>formnexus</span></div>
+  <svg viewBox="0 0 280 182" role="img" aria-label="A booking form. FormNexus links each field to its meaning and to related fields, infers constraints such as check-out after check-in, then writes one test that satisfies them all and one that breaks each.">
+    <g class="page">
+      <rect x="10" y="10" width="122" height="164" rx="3"/>
+      <rect class="btn" x="62" y="150" width="52" height="16" rx="2"/>
+    </g>
+    <text class="tiny" x="88" y="161">Book</text>
+    <g class="viz-serif">
+      <text class="lbl" x="18" y="24">Check-in</text>
+      <rect class="input" x="18" y="28" width="96" height="16" rx="2"/><text class="val" x="24" y="39">12 Mar</text>
+      <text class="lbl" x="18" y="56">Check-out</text>
+      <rect class="input" x="18" y="60" width="96" height="16" rx="2"/><text class="val" x="24" y="71">15 Mar</text>
+      <text class="lbl" x="18" y="88">Guests</text>
+      <rect class="input" x="18" y="92" width="96" height="16" rx="2"/><text class="val" x="24" y="103">2</text>
+      <text class="lbl" x="18" y="120">Email</text>
+      <rect class="input" x="18" y="124" width="96" height="16" rx="2"/><text class="val" x="24" y="135">ana@mail.com</text>
+    </g>
+    <path class="link" d="M114 36C127 38 127 66 114 68"/>
+
+    <g class="viz-head">
+      <text x="144" y="16">CONSTRAINTS</text>
+      <text x="144" y="98">TESTS</text>
+    </g>
+    <g class="viz-mono rules">
+      <rect class="code" x="144" y="22" width="128" height="16" rx="2"/><text x="150" y="33">check-out &gt; check-in</text>
+      <rect class="code" x="144" y="42" width="128" height="16" rx="2"/><text x="150" y="53">guests ≥ 1</text>
+      <rect class="code" x="144" y="62" width="128" height="16" rx="2"/><text x="150" y="73">email is valid</text>
+    </g>
+    <g class="viz-mono chips2">
+      <rect class="pass" x="144" y="104" width="128" height="15" rx="2"/><path class="glyph thin" d="M150 112 l2.5 2.5 l5 -5"/><text x="164" y="115">all valid</text>
+      <rect class="fail" x="144" y="122" width="128" height="15" rx="2"/><path class="glyph thin" d="M150 127 l6 6 M156 127 l-6 6"/><text x="164" y="133">check-out first</text>
+      <rect class="fail" x="144" y="140" width="128" height="15" rx="2"/><path class="glyph thin" d="M150 145 l6 6 M156 145 l-6 6"/><text x="164" y="151">0 guests</text>
+      <rect class="fail" x="144" y="158" width="128" height="15" rx="2"/><path class="glyph thin" d="M150 163 l6 6 M156 163 l-6 6"/><text x="164" y="169">bad email</text>
+    </g>
+  </svg>
+</figure>

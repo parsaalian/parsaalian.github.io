@@ -1,0 +1,23 @@
+{% assign paper = include.paper %}
+<article class="row paper" id="{{ paper.id }}">
+  <div class="paper-main">
+    <div class="label paper-year">{% unless include.hide_year %}{{ paper.year }}{% endunless %}</div>
+    <div>
+      <h3 class="paper-title"><a target="_blank" rel="noopener" href="{{ paper.url }}">{{ paper.title }}</a></h3>
+      <p class="paper-meta">
+        {{ paper.authors | replace: "Parsa Alian", "<b>Parsa Alian</b>" }}.
+        <i>{% if paper.venue_short %}{{ paper.venue_short }}{% if paper.venue %} {{ paper.year }}{% endif %}{% else %}{{ paper.venue }}{% endif %}.</i>
+        {% if paper.id %}· <a target="_blank" rel="noopener" href="{{ "/resources/papers/" | append: paper.id | append: ".pdf" | prepend: site.baseurl }}">pdf</a>{% endif %}
+        {% if paper.code %}· <a target="_blank" rel="noopener" href="{{ paper.code }}">code</a>{% endif %}
+        {% if paper.video %}· <a target="_blank" rel="noopener" href="{{ paper.video }}">talk</a>{% endif %}
+      </p>
+      {% if paper.description %}<p class="paper-desc">{{ paper.description }}</p>{% endif %}
+    </div>
+  </div>
+  {% if paper.viz %}
+  <div class="paper-viz">
+    {% capture viz %}viz/{{ paper.id }}.html{% endcapture %}
+    {% include {{ viz }} paper=paper %}
+  </div>
+  {% endif %}
+</article>

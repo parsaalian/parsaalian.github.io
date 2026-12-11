@@ -3,71 +3,414 @@
 ---
 @charset "utf-8";
 
+// Palette: four pastels, their deeper versions, and ink.
+$ink: #1B1B1F;
+$paper: #F7F5F0;
+$muted: #55555C;
+$soft: #3A3A40;
 
-// My variables
-$base-font-family: "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
-$base-font-size:   16px;
-$large-font-size:  $base-font-size * 1.5;
-$small-font-size:  $base-font-size * 0.875;
-$tiny-font-size:   $base-font-size * 0.75;
-$base-line-height: 1.5;
+$lilac: #DCD6FF;
+$mint: #CDEFD9;
+$peach: #FFD9C7;
+$butter: #FFF0B8;
 
-$spacing-unit:     30px;
+$violet: #5B4BDB;      // shadows and fills
+$violet-text: #4A3BC4; // links and accent text (passes 4.5:1 on paper and lilac)
+$violet-dark: #2E2380;
+$coral: #F2734D;
 
-$text-color:       #111111;    // dark: #EEEEEE
-$background-color: #FDFDFD; // dark: #020202
-$brand-color:      #96172E;
-//$brand-color:      #007c41;
-$code-color:       #EEEEFF;    // dark: #111100
+$serif: "Newsreader", Georgia, serif;
+$label: "Archivo", "Helvetica Neue", Arial, sans-serif;
+$mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
 
-$twitter-color:    #3BA9EE;
+$narrow: 760px;
 
-//$grey-color:       #808080;
-$grey-color:       rgba(0, 0, 0, 0.6); // dark: rgba(255, 255, 255, 0.6)
-$grey-color-light: lighten($grey-color, 40%);
-$grey-color-dark:  darken($grey-color, 25%);
+@mixin narrow { @media (max-width: $narrow) { @content; } }
 
-$on-palm:          600px;
-$on-laptop:        800px;
+*, *::before, *::after { box-sizing: border-box; }
 
-// Picture profile
-$profilepic-size:  150px;
+html { -webkit-text-size-adjust: 100%; }
 
-// Header
-$header-height:		40px;
-$page-nav-font:		1.25em;
-$header-font-size:	1em;
-$header-font-size-small:	12px;
-
-// Footer
-$footer-font-size:	$small-font-size;
-
-// Opacities
-$hover-opacity: 0.65;
-
-// Marks
-$mark-color: white; // dark: black
-
-
-
-// Using media queries with like this:
-// @include media-query($palm) {
-//     .wrapper {
-//         padding-right: $spacing-unit / 2;
-//         padding-left: $spacing-unit / 2;
-//     }
-// }
-@mixin media-query($device) {
-    @media screen and (max-width: $device) {
-        @content;
-    }
+body {
+  margin: 0;
+  background: $paper;
+  color: $ink;
+  font-family: $serif;
+  font-size: 19px;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+
+a {
+  color: $violet-text;
+  text-decoration: none;
+  border-bottom: 1px solid rgba($violet-text, .35);
+  &:hover { color: $violet-dark; border-bottom-color: $violet-dark; }
+}
+
+img, svg { max-width: 100%; }
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 48px;
+  @include narrow { padding: 0 20px; }
+}
+
+// The main column and its margin, used everywhere.
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 3fr);
+  column-gap: 72px;
+  @include narrow { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+}
+
+.label {
+  font-family: $label;
+  font-stretch: 87%;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.muted { color: $muted; }
 
 
-// Import partials from `sass_dir` (defaults to `_sass`)
-@import
-        "base",
-        "layout",
-        "syntax-highlighting"
-;
+// Header
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 36px 0 18px;
+  border-bottom: 2px solid $ink;
+}
+
+.site-name {
+  color: $ink;
+  border: 0;
+  font-family: $label;
+  font-weight: 900;
+  font-stretch: 62%;
+  font-size: 30px;
+  line-height: 1;
+  text-transform: uppercase;
+  &:hover { color: $ink; }
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  a { color: $ink; border: 0; &:hover, &.active { color: $violet-text; } }
+}
+
+// Sections
+
+.section {
+  border-top: 2px solid $ink;
+  padding-top: 18px;
+  margin-top: 88px;
+}
+
+.section-head { margin-bottom: 36px; }
+
+.section-title { font-size: 13px; }
+
+// Front page
+
+.hero {
+  padding: 80px 0 0;
+  align-items: start;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+  @include narrow { grid-template-columns: minmax(0, 1fr); }
+}
+
+.lead {
+  max-width: 760px;
+  font-size: 44px;
+  line-height: 1.16;
+  font-weight: 400;
+  letter-spacing: -.012em;
+  @include narrow { font-size: 30px; }
+}
+
+.bio {
+  margin-top: 32px;
+  max-width: 640px;
+  font-size: 21px;
+  color: $soft;
+  p + p { margin-top: 14px; }
+}
+
+.links {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+
+.links { gap: 14px 26px; }
+
+.ext {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: $ink;
+  border: 0;
+  &:hover { color: $violet-text; }
+}
+
+.ext-icon {
+  width: 32px;
+  height: 32px;
+  border: 2px solid $ink;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 3px 3px 0 $ink;
+  transition: transform .15s ease, box-shadow .15s ease;
+  svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: $ink;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ext:hover & { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 $violet; }
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+
+.portrait {
+  border: 2px solid $ink;
+  background: $butter;
+  box-shadow: 8px 8px 0 $coral;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  svg { width: 100%; height: 100%; display: block; }
+  @include narrow { max-width: 280px; }
+}
+
+.portrait-empty {
+  font-family: $label;
+  font-size: 13px;
+  text-align: center;
+  padding: 16px;
+}
+
+// Papers
+
+.papers { display: flex; flex-direction: column; gap: 40px; }
+
+.paper { align-items: start; }
+
+.paper-main {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+}
+
+.paper-year { padding-top: 8px; font-size: 11px; color: $muted; }
+
+.paper-title {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 500;
+  a { color: $ink; border: 0; &:hover { color: $violet-text; } }
+  @include narrow { font-size: 22px; }
+}
+
+.paper-meta {
+  margin-top: 8px;
+  font-size: 17px;
+  color: $muted;
+  b { color: $ink; font-weight: 500; }
+}
+
+.paper-note {
+  padding: 12px 14px;
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.paper-desc {
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: $soft;
+  max-width: 640px;
+}
+
+.more { font-size: 12px; }
+
+// Paper figures: a still frame in a small retro window (_includes/viz/<paper id>.html).
+
+.viz-win {
+  border: 2px solid $ink;
+  background: #FFFFFF;
+  box-shadow: 6px 6px 0 $violet;
+  @include narrow { max-width: 420px; }
+  svg { display: block; width: 100%; height: auto; }
+}
+
+.viz-bar {
+  height: 22px;
+  border-bottom: 2px solid $ink;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: repeating-linear-gradient(transparent 0 3px, rgba(27, 27, 31, .85) 3px 4px);
+  span {
+    background: #FFFFFF;
+    padding: 0 8px;
+    font-family: $mono;
+    font-size: 11px;
+    font-weight: 700;
+  }
+}
+
+.viz-win {
+  text { fill: $ink; }
+  .viz-head text { font-family: $label; font-size: 8.5px; font-weight: 700; letter-spacing: .1em; fill: $muted; }
+  .viz-mono text { font-family: $mono; font-size: 9.5px; }
+  .viz-serif text { font-family: $serif; font-size: 11px; }
+  .viz-caption text { font-family: $mono; font-size: 9.5px; font-weight: 700; }
+  .viz-tag rect { fill: $ink; }
+  .viz-tag text { fill: #FFFFFF; font-family: $mono; font-size: 8.5px; font-weight: 700; text-anchor: middle; }
+  .box { fill: $butter; stroke: $ink; stroke-width: 1.5; }
+  .track { fill: none; stroke: $ink; stroke-width: 1.2; }
+  .fill { fill: $violet; }
+  .dim { opacity: .25; }
+  // page wireframes
+  .page rect { fill: none; stroke: $ink; stroke-width: 1.2; }
+  .page .ink { fill: $ink; stroke: none; }
+  .page .line { fill: #CFCBC2; stroke: none; }
+  .page .thumb { fill: $mint; }
+  .page .btn { fill: #FFFFFF; }
+  .page .hot { stroke: $violet; stroke-width: 2.4; }
+  .tiny { font-family: $mono; font-size: 7px; font-weight: 700; text-anchor: middle; }
+  .seg rect { fill: rgba(91, 75, 219, .07); stroke: $violet; stroke-width: 1.4; stroke-dasharray: 4 3; }
+  .code { fill: $butter; stroke: $ink; stroke-width: 1.2; }
+  .q { font-style: italic; fill: $muted; }
+  .hot-text { fill: $violet-text; font-weight: 700; }
+  .pass { fill: $mint; stroke: $ink; stroke-width: 1.4; }
+  .fail { fill: $peach; stroke: $coral; stroke-width: 2; }
+  .glyph { fill: none; stroke: $ink; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .patch { fill: rgba(91, 75, 219, .14); }
+  .chips rect { fill: #FFFFFF; stroke: $ink; stroke-width: 1.4; }
+  .chips rect.pass { fill: $mint; }
+  .chips text { font-size: 8.5px; text-anchor: middle; }
+  .arrow { fill: none; stroke: $ink; stroke-width: 1.4; marker-end: none; }
+  .loop { stroke-dasharray: 3 2; }
+  .lbl { font-family: $serif; font-size: 10px; }
+  .input { fill: #FFFFFF; stroke: $ink; stroke-width: 1.2; }
+  text.val { font-family: $mono; font-size: 8px; fill: $muted; }
+  .chips2 text, .rules text { font-size: 8.5px; }
+  .glyph.thin { stroke-width: 1.6; }
+  .card { fill: $lilac; stroke: $ink; stroke-width: 1.2; }
+  .em { font-style: italic; }
+  .small { font-size: 8.5px; }
+  .tiny-l { font-family: $mono; font-size: 7.5px; fill: $muted; }
+  .chips rect.hot-chip { stroke: $violet; stroke-width: 2.6; }
+  .code-plain { fill: #FFFFFF; stroke: $ink; stroke-width: 1.2; }
+  .caret { fill: $violet; }
+  .muted-text { fill: $muted; }
+  .strike { fill: none; stroke: $coral; stroke-width: 1.6; }
+  .rank { font-size: 8px; font-weight: 700; fill: $muted; }
+  .hull ellipse { fill: none; stroke: $violet; stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .edges path { fill: none; stroke: $ink; stroke-width: 1.1; }
+  .edges .weak { stroke: #B9B5AC; stroke-dasharray: 2 2; }
+  .nodes circle { stroke: $ink; stroke-width: 1.3; }
+  .nodes .pick { stroke-width: 2.6; }
+  .n-lilac { fill: $lilac; } .n-mint { fill: $mint; } .n-peach { fill: $peach; } .n-butter { fill: $butter; }
+  .chips rect.n-lilac { fill: $lilac; } .chips rect.n-mint { fill: $mint; } .chips rect.n-peach { fill: $peach; } .chips rect.n-butter { fill: $butter; }
+  .ticker text { font-family: $mono; font-size: 6.5px; font-weight: 700; text-anchor: middle; }
+  .link { fill: none; stroke: $violet; stroke-width: 1.6; stroke-dasharray: 3 2; }
+}
+
+// Work
+
+.work {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  @include narrow { grid-template-columns: minmax(0, 1fr); }
+}
+
+// Work cards are retro windows; the shadow appears on hover.
+.work-item {
+  display: block;
+  border: 2px solid $ink;
+  background: #FFFFFF;
+  color: $ink;
+  transition: transform .15s ease, box-shadow .15s ease;
+  &:hover, &:focus-visible { color: $ink; border-color: $ink; transform: translate(-3px, -3px); box-shadow: 6px 6px 0 $ink; }
+  @media (prefers-reduced-motion: reduce) { transition: none; &:hover { transform: none; } }
+  .work-body { padding: 22px 26px 26px; }
+  .work-arrow { font-size: 22px; opacity: 0; transition: opacity .15s ease; }
+  &:hover .work-arrow, &:focus-visible .work-arrow { opacity: 1; }
+  h3 { margin: 10px 0; font-size: 30px; font-weight: 500; }
+  p { font-size: 17px; line-height: 1.55; }
+}
+
+// News
+
+.news { display: flex; flex-direction: column; gap: 14px; font-size: 17px; }
+
+.news-item {
+  display: grid;
+  grid-template-columns: 96px 96px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  .label { font-size: 11px; }
+  @include narrow {
+    grid-template-columns: 80px minmax(0, 1fr);
+    .kind { display: none; }
+  }
+}
+
+// Inner pages
+
+.page-title {
+  margin: 72px 0 0;
+  font-size: 56px;
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -.015em;
+  @include narrow { font-size: 40px; }
+}
+
+.year-head { font-size: 13px; margin: 64px 0 28px; padding-top: 14px; border-top: 2px solid $ink; }
+
+// Footer
+
+.site-footer {
+  margin: 104px 0 48px;
+  padding-top: 18px;
+  border-top: 2px solid $ink;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  color: $muted;
+}
+
+// Tints last, so they win over a block's default background.
+.tint-lilac { background-color: $lilac; }
+.tint-mint { background-color: $mint; }
+.tint-peach { background-color: $peach; }
+.tint-butter { background-color: $butter; }

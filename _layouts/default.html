@@ -1,14 +1,13 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   {% include head.html %}
   <body>
-    {% include svg.html %}
-    {% include header.html %}
-    <div class="page-content">
-      <div class="wrapper">
+    <div class="wrap">
+      {% include header.html %}
+      <main>
         {{ content }}
-      </div>
+      </main>
+      {% include footer.html %}
     </div>
   </body>
-  {% include footer.html %}
 </html>

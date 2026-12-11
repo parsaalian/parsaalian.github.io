@@ -1,9 +1,4 @@
-<footer class="site-footer">
-    <div class="wrapper">
-        <div class="footer-col-wrapper">
-            <div class="footer-col">
-              © 2024-{{ "now" | date: "%Y" }} {{ site.title }}. All rights reserved.
-            </div>
-        </div>
-  </div>
+<footer class="site-footer label">
+  <span>{{ site.title }} · {{ site.address | split: "," | first }}</span>
+  <span>© 2024–{{ "now" | date: "%Y" }}</span>
 </footer>

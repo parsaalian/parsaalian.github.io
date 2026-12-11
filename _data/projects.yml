@@ -1,5 +1,9 @@
 - name: Detektra
   id: detektra
+  role: Co-founder
+  link: https://detektra.ai/
+  color: mint
+  summary: "An autonomous QA engineer for web apps. I led its technical development: the test discovery approach, a distributed engine on a durable job queue, and the multi-tenant platform. NSERC Idea to Innovation grant."
   start: 2025
   end: 2026
   description: While working on AutoE2E, I saw how far fully automated end-to-end testing still was from what engineers need. In June 2025, my advisor Dr. Ali Mesbah and I founded <a href="https://detektra.ai/" target="_blank">Detektra</a> to close that gap. It is an autonomous QA engineer that explores a web app like a real user, writes end-to-end tests, and explains the bugs it finds. It started from what we learned in AutoE2E and went well past it. I led its technical development, and the product for most of that time. I designed the core approach for discovering and generating tests, the distributed engine that runs it across workers on a durable job queue, and the multi-tenant web application and its infrastructure.
@@ -26,6 +30,10 @@
 
 - name: Valet
   id: valet
+  role: Side project
+  color: butter
+  link: https://github.com/parsaalian/valet
+  summary: A personal task assistant that answers “what should I do now?”. Built in two months with coding agents working from written contracts.
   start: 2026
   side: true
   description: I realized I was spending more time organizing my to-do list than doing what was on it. Valet is a personal assistant that knows your tasks and suggests what to do next based on your context, such as your energy level and where you are. The goal is software that helps me get things done, not just keep track of them. I built it in two months with coding agents working from written contracts. The code is <a href="https://github.com/parsaalian/valet" target="_blank">on GitHub</a>.

@@ -1,4 +1,10 @@
 - id: visca
+  viz: true
+  description: "Can LLMs understand a web application better through its components than through its raw HTML? HTML, CSS and JavaScript carry little meaning that an LLM can use for tasks such as testing. In this work, we infer a hierarchical, component-based abstraction of each page, and show that it helps discover better end-to-end tests and cover more of an application's features."
+  short: VISCA
+  venue_short: Preprint
+  color: mint
+  featured: true
   title: "VISCA: Inferring Component Abstractions for Automated End-to-End Testing"
   authors: Parsa Alian, Martin Tang, Ali Mesbah
   venue:
@@ -7,6 +13,12 @@
   url: https://arxiv.org/abs/2506.04161
 
 - id: autoe2e
+  viz: true
+  description: "Can we infer the available features in a web application and automatically generate E2E test cases for those features? In this work, we propose a framework for assessing the probability of different features existing within web apps and generate test cases for them."
+  short: AutoE2E
+  venue_short: ICSE
+  color: lilac
+  featured: true
   title: "Feature-Driven End-To-End Test Generation"
   authors: Parsa Alian, Noor Nashid, Mobina Shahbandeh, Taha Shabani, Ali Mesbah
   venue: IEEE/ACM International Conference on Software Engineering (ICSE)
@@ -17,6 +29,12 @@
   url: https://www.computer.org/csdl/proceedings-article/icse/2025/056900a678/251mGE6xELC
 
 - id: flakidock
+  viz: true
+  description: "Why do Dockerfiles that nobody touched start failing to build? In a nine-month study of 8,132 projects, we found that about 10% of Dockerfiles are flaky, mostly because of dependencies, server connectivity, and authentication. We describe these failures in a taxonomy and present FlakiDock, which repairs them with an LLM that retrieves similar fixes and iterates on build feedback."
+  short: Flakidock
+  venue_short: ICSE
+  color: butter
+  featured: true
   title: "Dockerfile Flakiness: Characterization and Repair"
   authors: Taha Shabani, Noor Nashid, Parsa Alian, Ali Mesbah
   venue: IEEE/ACM International Conference on Software Engineering (ICSE)
@@ -24,8 +42,14 @@
   pages: 13
   doi: https://doi.ieeecomputersociety.org/10.1109/ICSE55347.2025.00238
   url: https://www.computer.org/csdl/proceedings-article/icse/2025/056900a774/251mHFJwMwg
+  code: https://github.com/flakidock/docker-flakiness-study
 
 - id: naviqate
+  viz: true
+  description: "Can an agent find its way to a functionality without being told the details? NaviQAte frames web navigation as a question-and-answer task. It turns an abstract functionality, such as adding a clothing item to a wishlist, into a concrete task, then on each page plans, extracts the choices, and decides on the next action, using a strong model for hard decisions and a cheaper one for simple ones."
+  short: Naviqate
+  venue_short: Preprint
+  color: lilac
   title: "Naviqate: Functionality-Guided Web Application Navigation"
   authors: Mobina Shahbandeh, Parsa Alian, Noor Nashid, Ali Mesbah
   venue:
@@ -35,6 +59,10 @@
   url: https://arxiv.org/abs/2409.10741
 
 - id: apieval
+  viz: true
+  description: "How can an LLM complete calls to APIs it has never seen, defined inside your own repository? Our tool, Lance, reads the import statements and the method signatures they point to, matches variables to their modules, and ranks the most relevant local APIs, without fine-tuning or sending the whole repository to the model. We also introduce APIEval, a benchmark in two programming languages."
+  venue_short: Preprint
+  color: butter
   title: "Contextual API Completion for Unseen Repositories Using LLMs"
   authors: Noor Nashid, Taha Shabani, Parsa Alian, Ali Mesbah
   venue:
@@ -44,6 +72,12 @@
   url: https://arxiv.org/abs/2405.04600
 
 - id: formnexus
+  viz: true
+  description: "How can we automatically generate E2E test cases for web forms? In this work, we use the notion of constraints to understand the relationship of different elements in the web forms and generate test cases based on the inferred constraints."
+  short: FormNexus
+  venue_short: ISSTA
+  color: peach
+  featured: true
   title: "Semantic Constraint Inference for Web Form Test Generation"
   authors: Parsa Alian, Noor Nashid, Mobina Shahbandeh, Ali Mesbah
   venue: ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)
@@ -53,7 +87,13 @@
   code: https://github.com/parsaalian/formnexus
   url: https://dl.acm.org/doi/abs/10.1145/3650212.3680332
 
-- title: "RPS: Portfolio Asset Selection using Graph based Representation Learning"
+- id: rps
+  viz: true
+  description: "How do you pick a small set of assets that are actually diverse? RPS learns representations of financial assets from a graph of how their prices relate, clusters them, and selects a subset across the clusters. Standard portfolio optimizers, such as MVO, CLA, and HRP, do better when they start from this subset."
+  short: RPS
+  venue_short: ISWA
+  color: peach
+  title: "RPS: Portfolio Asset Selection using Graph based Representation Learning"
   authors: MohammadAmin Fazli, Parsa Alian, Ali Owfi, Erfan Loghmani
   venue: Intelligent Systems with Applications
   year: 2024
@@ -61,4 +101,3 @@
   doi: https://doi.org/10.1016/j.iswa.2024.200348
   code: https://github.com/parsaalian/RPS
   url: https://www.sciencedirect.com/science/article/pii/S2667305324000243
-  # id: rps

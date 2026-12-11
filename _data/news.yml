@@ -1,0 +1,39 @@
+- date: Oct 2025
+  kind: Grant
+  text: '<a target="_blank" rel="noopener" href="https://detektra.ai/">Detektra</a> received an NSERC Idea to Innovation (I2I) grant.'
+
+- date: Jun 2025
+  kind: Startup
+  text: 'My advisor Dr. Ali Mesbah and I founded <a target="_blank" rel="noopener" href="https://detektra.ai/">Detektra</a>, to turn our research on E2E testing into a product.'
+
+- date: Jun 2025
+  kind: Preprint
+  text: 'Our preprint <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2506.04161">VISCA</a> is out on arXiv.'
+
+- date: Apr 2025
+  kind: Talk
+  text: 'I gave a talk at <a target="_blank" rel="noopener" href="https://conf.researchr.org/home/icse-2025">ICSE 2025</a> on <a target="_blank" rel="noopener" href="https://www.computer.org/csdl/proceedings-article/icse/2025/056900a678/251mGE6xELC">AutoE2E</a>.'
+
+- date: Jan 2025
+  kind: Service
+  text: 'I was invited to review articles for <a target="_blank" rel="noopener" href="https://www.computer.org/csdl/journal/ts">Transactions on Software Engineering</a>.'
+
+- date: Jan 2025
+  kind: Paper
+  text: 'Our paper <a target="_blank" rel="noopener" href="https://www.computer.org/csdl/proceedings-article/icse/2025/056900a774/251mHFJwMwg">Flakidock</a> got accepted at <a target="_blank" rel="noopener" href="https://conf.researchr.org/home/icse-2025">ICSE 2025</a>!'
+
+- date: Oct 2024
+  kind: Paper
+  text: 'Our paper <a target="_blank" rel="noopener" href="https://www.computer.org/csdl/proceedings-article/icse/2025/056900a678/251mGE6xELC">AutoE2E</a> got accepted at <a target="_blank" rel="noopener" href="https://conf.researchr.org/home/icse-2025">ICSE 2025</a>!'
+
+- date: Oct 2024
+  kind: Milestone
+  text: 'I successfully passed my PhD qualifying exam. Thanks to my advisor Dr. Ali Mesbah for everything.'
+
+- date: Sep 2024
+  kind: Talk
+  text: 'I gave a talk at <a target="_blank" rel="noopener" href="https://conf.researchr.org/home/issta-2024">ISSTA 2024</a> on <a target="_blank" rel="noopener" href="https://dl.acm.org/doi/abs/10.1145/3650212.3680332">Automated Web Form Testing</a>.'
+
+- date: May 2024
+  kind: Paper
+  text: 'Our paper <a target="_blank" rel="noopener" href="https://dl.acm.org/doi/abs/10.1145/3650212.3680332">FormNexus</a> got accepted at <a target="_blank" rel="noopener" href="https://conf.researchr.org/home/issta-2024">ISSTA 2024</a>!'
