@@ -13,6 +13,7 @@
   url: https://arxiv.org/abs/2506.04161
 
 - id: autoe2e
+  article: /papers/autoe2e/
   viz: true
   description: "Can we infer the available features in a web application and automatically generate E2E test cases for those features? In this work, we propose a framework for assessing the probability of different features existing within web apps and generate test cases for them."
   short: AutoE2E

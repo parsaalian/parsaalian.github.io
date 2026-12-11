@@ -3,7 +3,7 @@
   <div class="paper-main">
     <div class="label paper-year">{% unless include.hide_year %}{{ paper.year }}{% endunless %}</div>
     <div>
-      <h3 class="paper-title"><a target="_blank" rel="noopener" href="{{ paper.url }}">{{ paper.title }}</a></h3>
+      <h3 class="paper-title">{% if paper.article %}<a href="{{ paper.article | prepend: site.baseurl }}">{{ paper.title }}</a>{% else %}<a target="_blank" rel="noopener" href="{{ paper.url }}">{{ paper.title }}</a>{% endif %}</h3>
       <p class="paper-meta">
         {{ paper.authors | replace: "Parsa Alian", "<b>Parsa Alian</b>" }}.
         <i>{% if paper.venue_short %}{{ paper.venue_short }}{% if paper.venue %} {{ paper.year }}{% endif %}{% else %}{{ paper.venue }}{% endif %}.</i>

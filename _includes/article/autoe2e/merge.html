@@ -1,0 +1,15 @@
+<figure class="fig merge" data-seq="5">
+<div class="viz-win">
+  <div class="viz-bar tint-mint"><span>merge</span></div>
+  <svg viewBox="0 0 640 146" role="img" aria-label="A new guess, Adding to the cart, is matched to the existing feature Add a product to the cart and merged. Another guess, Remove an item from the cart, is close in wording but kept as a different feature.">
+    <g class="viz-head"><text x="20" y="18">FEATURES FOUND SO FAR</text></g>
+    <rect class="card anchor" x="220" y="62" width="200" height="34" rx="2"/><text class="m-t" x="320" y="83">Add a product to the cart</text>
+    <g class="mover a" data-until="3"><text class="m-h" x="20" y="54">new, from a product page</text><rect class="tile" x="20" y="62" width="168" height="34" rx="2"/><text class="m-t" x="104" y="83">Adding to the cart</text></g>
+    <g class="mover b"><text class="m-h" x="436" y="54">new, from the cart page</text><rect class="tile" x="436" y="62" width="196" height="34" rx="2"/><text class="m-t" x="534" y="83">Remove an item from the cart</text></g>
+    <g data-at="2"><path class="ok" d="M262 124l5 5l9 -10"/><text class="m-n" x="284" y="129">“Adding to the cart”: same feature</text></g>
+    <g data-at="4"><path class="no" d="M478 120l9 9M487 120l-9 9"/><text class="m-n" x="496" y="129">a different feature</text></g>
+  </svg>
+</div>
+<figcaption>Guesses arrive in different words. Close wording isn’t enough: the model checks whether two guesses are the same feature.</figcaption>
+<ol class="fig-steps" hidden><li>Two new guesses arrive, worded differently from the feature found earlier.</li><li>The closest stored feature to “Adding to the cart” is “Add a product to the cart”.</li><li>The model confirms they are the same feature, so the two merge.</li><li>“Remove an item from the cart” is close in wording too.</li><li>The model says it is a different feature, so it gets its own entry.</li></ol>
+</figure>

@@ -414,3 +414,365 @@ img, svg { max-width: 100%; }
 .tint-mint { background-color: $mint; }
 .tint-peach { background-color: $peach; }
 .tint-butter { background-color: $butter; }
+
+// ---------------------------------------------------------------- Articles
+
+.band {
+  border-bottom: 2px solid $ink;
+  .site-header { border-bottom-color: $ink; }
+}
+
+.article-head {
+  max-width: 900px;
+  padding: 72px 0 56px;
+  @include narrow { padding: 40px 0 36px; }
+  .label { font-size: 12px; }
+}
+
+.article-title {
+  margin-top: 14px;
+  font-size: 64px;
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  @include narrow { font-size: 38px; }
+}
+
+.article-deck {
+  margin-top: 18px;
+  font-size: 25px;
+  line-height: 1.35;
+  font-style: italic;
+  color: $soft;
+  @include narrow { font-size: 20px; }
+}
+
+.article-meta {
+  margin-top: 22px;
+  font-size: 17px;
+  color: $soft;
+  b { color: $ink; font-weight: 500; }
+}
+
+.article {
+  max-width: 700px;
+  margin: 64px auto 0;
+  font-size: 20px;
+  line-height: 1.6;
+  > p + p { margin-top: 1em; }
+  > h2 {
+    margin: 72px 0 18px;
+    font-size: 34px;
+    line-height: 1.15;
+    font-weight: 500;
+    @include narrow { font-size: 28px; }
+  }
+  > ul, > ol { margin: 1em 0; padding-left: 1.2em; li + li { margin-top: .4em; } }
+  code { font-family: $mono; font-size: .82em; }
+}
+
+.fig {
+  margin: 48px 0;
+  .viz-win { box-shadow: 8px 8px 0 $violet; }
+  figcaption {
+    margin-top: 18px;
+    font-family: $mono;
+    font-size: 13px;
+    line-height: 1.5;
+    color: $muted;
+  }
+}
+
+.fig.wide {
+  position: relative;
+  left: 50%;
+  width: min(1000px, calc(100vw - 96px));
+  transform: translateX(-50%);
+  @include narrow { width: calc(100vw - 40px); }
+}
+
+.fig-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  @include narrow { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+
+// Shared drawing parts for article figures
+.fig .viz-win {
+  .th { fill: #FFFFFF; stroke: $ink; stroke-width: 1.3; }
+  .th-line { fill: none; stroke: $ink; stroke-width: 1.1; }
+  .th-dot { fill: $ink; }
+  .th-input { fill: #FFFFFF; stroke: $ink; stroke-width: 1; }
+  .th-l { fill: #D6D2C8; }
+  .th-img { fill: $mint; stroke: $ink; stroke-width: 1; }
+  .th-ink { fill: $ink; }
+  .th-t { font-family: $mono; font-size: 7.5px; }
+  .th-h { font-family: $serif; font-size: 8.5px; font-weight: 600; }
+  .th-btn { font-family: $mono; font-size: 7px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+  .th-cart { fill: none; stroke: $ink; stroke-width: 1.6; stroke-linejoin: round; }
+  .th-wheel { fill: $ink; }
+  .th-badge { fill: $violet; stroke: $ink; stroke-width: 1.2; }
+  .th-badge.zero { fill: #D6D2C8; }
+  .th-count { font-family: $mono; font-size: 9px; font-weight: 700; text-anchor: middle; fill: #FFFFFF; }
+  .th-badge.zero + .th-count { fill: $ink; }
+  .th-count.big { font-size: 10px; }
+  .cap { font-family: $mono; font-size: 8.5px; fill: $muted; text-anchor: middle; }
+  .ar { fill: none; stroke: $ink; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .code-line { font-family: $mono; font-size: 10.5px; }
+  .verdict { font-family: $serif; font-size: 13px; font-style: italic; fill: $muted; }
+  .verdict.good { fill: $violet-text; font-weight: 600; }
+
+  .card { fill: $lilac; stroke: $ink; stroke-width: 1.4; }
+  .feat-title { font-family: $serif; font-size: 17px; font-style: italic; }
+  .tile { fill: #FFFFFF; stroke: $ink; stroke-width: 1.4; }
+  .tile.out { fill: $butter; }
+  .tile-n { font-family: $mono; font-size: 9px; font-weight: 700; fill: $muted; }
+  .tile-t { font-family: $serif; font-size: 14px; }
+  .tile-s { font-family: $mono; font-size: 10px; fill: $soft; }
+  .term { fill: $violet-text; font-weight: 700; }
+  .ghost { fill: transparent; }
+  .cursor-dot { fill: $coral; stroke: $ink; stroke-width: 1.2; display: none; }
+  .note { font-family: $mono; font-size: 10.5px; fill: $muted; }
+
+  .frame-h { font-family: $serif; font-size: 13px; font-weight: 600; }
+  .frame-l { font-family: $mono; font-size: 8.5px; fill: $muted; }
+  .frame-v { font-family: $mono; font-size: 8px; }
+  .radio { fill: #FFFFFF; stroke: $ink; stroke-width: 1.2; }
+  .on-radio { fill: $violet; }
+  .cbtn { fill: #FFFFFF; stroke: $violet; stroke-width: 2.6; }
+  .cbtn-t { font-family: $mono; font-size: 10px; font-weight: 700; text-anchor: middle; }
+  .meaning { font-family: $serif; font-size: 14px; font-style: italic; text-anchor: middle; fill: $violet-text; }
+
+  .rank-n { font-family: $mono; font-size: 10px; font-weight: 700; fill: $muted; }
+  .vote-t { font-family: $serif; font-size: 13.5px; }
+  .vote-t.hot { fill: $violet-text; font-weight: 600; }
+  .vote-bar { fill: #D6D2C8; }
+  .vote-bar.hot { fill: $violet; }
+  .vote-bar.ghost { fill: none; }
+  .vote-bar.ghostline { fill: none; stroke: $ink; stroke-width: 1.2; stroke-dasharray: 3 2; }
+  .frac { font-family: $mono; font-size: 10px; }
+  .sum { fill: $butter; stroke: $ink; stroke-width: 1.4; }
+  .sum-t { font-family: $serif; font-size: 13px; }
+
+  .anchor { transition: stroke .3s, stroke-width .3s; }
+  .m-t { font-family: $serif; font-size: 13px; text-anchor: middle; }
+  .m-h { font-family: $mono; font-size: 8.5px; fill: $muted; }
+  .m-n { font-family: $mono; font-size: 10px; }
+  .ok { fill: none; stroke: $violet; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .no { fill: none; stroke: $coral; stroke-width: 2.4; stroke-linecap: round; }
+
+  .rr { fill: #FFFFFF; stroke: $ink; stroke-width: 1.4; }
+  .rr-t { font-family: $mono; font-size: 10px; text-anchor: middle; }
+  .rr-line { fill: none; stroke: $ink; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .rr-line.loop { stroke: $violet; stroke-dasharray: 4 3; }
+  .rr-end { fill: $ink; }
+  .rr-note { font-family: $mono; font-size: 9px; fill: $violet-text; text-anchor: middle; }
+
+  .res-n { font-family: $mono; font-size: 11px; }
+  .res-n.ours, .res-v.ours { font-weight: 700; fill: $violet-text; }
+  .res-track { fill: none; stroke: #D6D2C8; stroke-width: 1; }
+  .res-bar { fill: #B9B5AC; }
+  .res-bar.ours { fill: $violet; }
+  .res-v { font-family: $mono; font-size: 10.5px; }
+}
+
+// Step-through figures (assets/js/article.js). Without it, every figure shows its final frame.
+[data-seq] {
+  [data-at] { transition: opacity .35s ease; }
+  &:not(.live) [data-until] { display: none; }
+  &.live [data-at]:not(.on) { opacity: 0; }
+  &.live .cursor-dot { display: block; transition: transform .5s cubic-bezier(.5, 0, .2, 1); }
+  &[data-step="1"] .cursor-dot { transform: translateX(166px); }
+  &[data-step="2"] .cursor-dot { transform: translateX(332px); }
+  &[data-step="3"] .cursor-dot { transform: translateX(483px); }
+}
+
+.fig-ctrl {
+  display: grid;
+  grid-template-columns: auto auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+.fig-btn {
+  width: 34px;
+  height: 30px;
+  border: 2px solid $ink;
+  border-radius: 3px;
+  background: #FFFFFF;
+  color: $ink;
+  font-family: $mono;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 $ink;
+  &:hover { background: $lilac; }
+  &:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 $ink; }
+  &:disabled { opacity: .3; cursor: default; box-shadow: none; transform: none; background: #FFFFFF; }
+  &:focus-visible { outline: 2px solid $violet; outline-offset: 2px; }
+}
+.fig-count { font-family: $mono; font-size: 12px; color: $muted; min-width: 40px; }
+.fig-say { font-size: 17px; line-height: 1.4; }
+.fig .fig-ctrl + figcaption { margin-top: 12px; }
+
+.merge {
+  .mover { transition: transform .7s cubic-bezier(.5, 0, .2, 1), opacity .35s ease; }
+  &[data-step="1"] .a { transform: translateX(30px); }
+  &[data-step="2"] .a { transform: translateX(210px); opacity: 0; }
+  &[data-step="3"] .b { transform: translateX(-14px); }
+  &[data-step="1"] .anchor, &[data-step="3"] .anchor { stroke-dasharray: 5 3; stroke: $violet; stroke-width: 2; }
+  &[data-step="2"] .anchor { stroke: $violet; stroke-width: 3; }
+}
+
+// ---------------------------------------------------------------- Playground
+
+.pg-body { padding: 22px 24px 26px; @include narrow { padding: 16px; } }
+
+.pg-palette { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.pg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border: 1.5px solid $ink;
+  border-radius: 3px;
+  background: #FFFFFF;
+  color: $ink;
+  font-family: $mono;
+  font-size: 13px;
+  line-height: 1;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  &:hover { box-shadow: 3px 3px 0 $ink; }
+  &.armed { background: $lilac; box-shadow: 3px 3px 0 $violet; }
+  &.dragging { opacity: .35; }
+  &:focus-visible { outline: 2px solid $violet; outline-offset: 2px; }
+}
+.pg-glyph { width: 10px; height: 10px; border: 1.5px solid $ink; border-radius: 2px; background: $butter; }
+.pg-search .pg-glyph, .pg-login .pg-glyph, .pg-card .pg-glyph, .pg-comment .pg-glyph { background: #FFFFFF; }
+.pg-product .pg-glyph { background: $mint; }
+.pg-addcart .pg-glyph, .pg-continue .pg-glyph { background: $ink; }
+.pg-rating .pg-glyph { background: $butter; border-radius: 50%; }
+.pg-cart .pg-glyph { background: $peach; }
+.pg-x { margin-left: 2px; color: $muted; font-size: 15px; }
+
+.pg-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 10;
+  pointer-events: none;
+  box-shadow: 4px 4px 0 $violet;
+}
+
+.pg-pages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr) 96px minmax(0, 1fr);
+  align-items: stretch;
+  margin-top: 22px;
+  @include narrow { grid-template-columns: minmax(0, 1fr); }
+}
+
+.pg-page {
+  position: relative;
+  min-height: 190px;
+  border: 2px solid $ink;
+  border-radius: 3px;
+  background: #FFFFFF;
+  transition: background .15s, box-shadow .15s;
+  &.over, &:focus-visible { background: $lilac; box-shadow: 4px 4px 0 $violet; outline: none; }
+  &.unreached { background: repeating-linear-gradient(45deg, #FFFFFF 0 8px, #F1EEE7 8px 16px); .pg-chip { opacity: .45; } }
+}
+.pg-page-bar {
+  padding: 4px 10px;
+  border-bottom: 1.5px solid $ink;
+  font-family: $mono;
+  font-size: 11px;
+  color: $muted;
+}
+.pg-page-body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; }
+.pg-empty { font-family: $mono; font-size: 12px; color: #9A968D; padding: 18px 0; }
+.pg-note { position: absolute; right: 10px; bottom: 8px; font-family: $mono; font-size: 11px; color: $coral; }
+
+.pg-arrow {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: $ink;
+  text-align: center;
+  @include narrow { flex-direction: row; padding: 8px 0; }
+}
+button.pg-arrow { cursor: pointer; &:hover .pg-arrow-text { color: $violet-text; } }
+.pg-arrow-line {
+  width: 100%;
+  height: 2px;
+  background: $ink;
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    top: -4px;
+    border: 5px solid transparent;
+    border-left: 7px solid $ink;
+    border-right: 0;
+  }
+  @include narrow { width: 40px; }
+}
+.pg-arrow.broken .pg-arrow-line { background: repeating-linear-gradient(90deg, $coral 0 5px, transparent 5px 9px); &::after { border-left-color: $coral; } }
+.pg-arrow-text { font-family: $mono; font-size: 11px; line-height: 1.3; color: $muted; }
+.pg-arrow.broken .pg-arrow-text { color: $coral; }
+
+.pg-out {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1.5px dashed $ink;
+  @include narrow { grid-template-columns: minmax(0, 1fr); }
+}
+.pg-head { font-size: 11px; margin-bottom: 12px; }
+.pg-none { font-family: $mono; font-size: 13px; color: $muted; }
+.pg-row {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  &.cut { opacity: .4; }
+}
+.pg-feat { font-size: 15px; line-height: 1.25; }
+.pg-track { height: 10px; border: 1px solid #D6D2C8; }
+.pg-fill { display: block; height: 100%; background: $violet; transition: width .4s cubic-bezier(.5, 0, .2, 1); }
+.pg-score { font-family: $mono; font-size: 12px; text-align: right; }
+.pg-test {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1.5px solid $ink;
+  background: $butter;
+  ol { margin: 6px 0 0; padding-left: 20px; font-family: $mono; font-size: 12px; line-height: 1.6; }
+}
+.pg-test-name { font-size: 15px; font-weight: 600; }
+.pg-foot { display: flex; justify-content: flex-end; margin-top: 8px; }
+.pg-reset {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-family: $label;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: $violet-text;
+  cursor: pointer;
+}

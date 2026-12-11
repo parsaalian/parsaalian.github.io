@@ -1,0 +1,37 @@
+<figure class="fig" data-seq="3">
+<div class="viz-win">
+  <div class="viz-bar tint-lilac"><span>votes</span></div>
+  <svg viewBox="0 0 640 246" role="img" aria-label="Two ranked lists from the model. For the product card alone: view a product, add a product to the cart, review a product. For Add to cart after the product card: add a product to the cart, view the cart, check out. Each rank counts half the one above it. Add a product to the cart moves from a quarter to a half, and that gain is added to its score.">
+    <g data-at="0">
+      <g class="viz-head"><text x="20" y="18">THE PRODUCT CARD, ALONE</text></g>
+      <text class="rank-n" x="20" y="42">1</text><text class="vote-t" x="36" y="42">View a product</text>
+      <rect class="vote-bar" x="36" y="49" width="192" height="10"/><text class="frac" x="236" y="58">1/2</text>
+      <text class="rank-n" x="20" y="80">2</text><text class="vote-t hot" x="36" y="80">Add a product to the cart</text>
+      <rect class="vote-bar hot" x="36" y="87" width="96" height="10"/><text class="frac" x="140" y="96">1/4</text>
+      <text class="rank-n" x="20" y="118">3</text><text class="vote-t" x="36" y="118">Review a product</text>
+      <rect class="vote-bar" x="36" y="125" width="48" height="10"/><text class="frac" x="92" y="134">1/8</text>
+    </g>
+    <g data-at="1">
+      <g class="viz-head"><text x="340" y="18">ADD TO CART, AFTER THE PRODUCT CARD</text></g>
+      <text class="rank-n" x="340" y="42">1</text><text class="vote-t hot" x="356" y="42">Add a product to the cart</text>
+      <rect class="vote-bar hot" x="356" y="49" width="192" height="10"/><text class="frac" x="556" y="58">1/2</text>
+      <text class="rank-n" x="340" y="80">2</text><text class="vote-t" x="356" y="80">View the cart</text>
+      <rect class="vote-bar" x="356" y="87" width="96" height="10"/><text class="frac" x="460" y="96">1/4</text>
+      <text class="rank-n" x="340" y="118">3</text><text class="vote-t" x="356" y="118">Check out</text>
+      <rect class="vote-bar" x="356" y="125" width="48" height="10"/><text class="frac" x="412" y="134">1/8</text>
+    </g>
+    <g data-at="2">
+      <rect class="sum" x="20" y="164" width="600" height="68" rx="2"/>
+      <text class="vote-t hot" x="36" y="186">Add a product to the cart</text>
+      <rect class="vote-bar ghost" x="36" y="196" width="96" height="10"/><rect class="vote-bar hot" x="36" y="196" width="192" height="10" style="opacity:.9"/>
+      <rect class="vote-bar ghostline" x="36" y="196" width="96" height="10"/>
+      <text class="frac" x="236" y="205">1/4 → 1/2</text>
+      <text class="sum-t" x="304" y="186">The button made this feature twice</text>
+      <text class="sum-t" x="304" y="203">as likely as the step before did.</text>
+      <text class="sum-t" x="304" y="220">That gain is added to its score.</text>
+    </g>
+  </svg>
+</div>
+<figcaption>Each place down the list counts half as much. A feature gains when an action makes it more likely than the step before.</figcaption>
+<ol class="fig-steps" hidden><li>Asked about a product card, the model ranks three features. The first counts most, and each place down counts half as much.</li><li>Asked about Add to cart, reached from the product card, the model ranks them again.</li><li>Add a product to the cart went from 1/4 to 1/2. That gain is what the action adds to the feature’s score.</li></ol>
+</figure>

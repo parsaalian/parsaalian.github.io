@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% include head.html %}
+  <body>
+    {% assign paper = site.data.papers | where: "id", page.paper | first %}
+    <div class="band tint-{{ page.color | default: paper.color | default: 'lilac' }}">
+      <div class="wrap">
+        {% include header.html %}
+        <header class="article-head">
+          <p class="label">{% if paper %}{{ paper.venue_short }} {{ paper.year }} · Paper{% else %}{{ page.kicker }}{% endif %}</p>
+          <h1 class="article-title">{{ page.title }}</h1>
+          {% if page.deck %}<p class="article-deck">{{ page.deck }}</p>{% endif %}
+          {% if paper %}
+          <p class="article-meta">{{ paper.authors | replace: "Parsa Alian", "<b>Parsa Alian</b>" }}.
+            <a target="_blank" rel="noopener" href="{{ "/resources/papers/" | append: paper.id | append: ".pdf" | prepend: site.baseurl }}">pdf</a>
+            {% if paper.code %}· <a target="_blank" rel="noopener" href="{{ paper.code }}">code</a>{% endif %}
+            {% if paper.url %}· <a target="_blank" rel="noopener" href="{{ paper.url }}">publisher</a>{% endif %}</p>
+          {% endif %}
+        </header>
+      </div>
+    </div>
+    <div class="wrap">
+      <main class="article">
+        {{ content }}
+      </main>
+      {% include footer.html %}
+    </div>
+    <script src="{{ "/assets/js/article.js" | prepend: site.baseurl }}" defer></script>
+  </body>
+</html>
