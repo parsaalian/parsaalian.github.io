@@ -3,7 +3,7 @@
 	<!-- <div class="row-info"> -->
   <div>
     <h4>
-      {{ project.name }} <small>({{ project.start }}–{{ project.end | default: "" }})</small>
+      {{ project.name }} <small>({{ project.start }}{% if project.end %}–{{ project.end }}{% endif %})</small>
     </h4>
 		<p>
       {{ project.description }} {{ project.impact }}

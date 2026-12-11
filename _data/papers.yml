@@ -1,6 +1,14 @@
+- id: visca
+  title: "VISCA: Inferring Component Abstractions for Automated End-to-End Testing"
+  authors: Parsa Alian, Martin Tang, Ali Mesbah
+  venue:
+  year: 2025
+  code: https://github.com/parsaalian/web2comp
+  url: https://arxiv.org/abs/2506.04161
+
 - id: autoe2e
   title: "Feature-Driven End-To-End Test Generation"
-  authors: Parsa Alian, Noor Nashid, Mobina Shahbandeh, Ali Mesbah
+  authors: Parsa Alian, Noor Nashid, Mobina Shahbandeh, Taha Shabani, Ali Mesbah
   venue: IEEE/ACM International Conference on Software Engineering (ICSE)
   year: 2025
   pages: 13
@@ -41,14 +49,14 @@
   venue: ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)
   year: 2024
   pages: 13
-  doi: https://doi.org/10.1145/3650212.368033
+  doi: https://doi.org/10.1145/3650212.3680332
   code: https://github.com/parsaalian/formnexus
   url: https://dl.acm.org/doi/abs/10.1145/3650212.3680332
 
 - title: "RPS: Portfolio Asset Selection using Graph based Representation Learning"
   authors: MohammadAmin Fazli, Parsa Alian, Ali Owfi, Erfan Loghmani
   venue: Intelligent Systems with Applications
-  year: 2021
+  year: 2024
   pages: 10
   doi: https://doi.org/10.1016/j.iswa.2024.200348
   code: https://github.com/parsaalian/RPS

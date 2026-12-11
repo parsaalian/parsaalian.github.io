@@ -5,7 +5,7 @@ weight: 1
 group: research
 ---
 
-I am a Ph.D. candidate in Computer Software Engineering from University of British Columbia under the supervision of Dr. Ali Mesbah. My research focuses on utilizing large language models (LLMs) and deep learning techniques to automate the End-to-End (E2E) software testing process.
+I am a Ph.D. candidate in Computer Software Engineering from University of British Columbia under the supervision of Dr. Ali Mesbah. My research focuses on utilizing large language models (LLMs) and deep learning techniques to automate the End-to-End (E2E) software testing process. In 2025, I co-founded <a href="https://detektra.ai/" target="_blank">Detektra</a>, a startup built on this research.
 
 ---
 
@@ -13,15 +13,39 @@ I am a Ph.D. candidate in Computer Software Engineering from University of Briti
 
 <table style="margin-bottom: 15px">
   <tr>
-    <td style="vertical-align: top;">Jan,&nbsp;2025</td>
+    <td style="vertical-align: top;">Oct,&nbsp;2025</td>
     <td>
-    🧑🏻‍💻 I am invited to a review journal articles for <a href="https://www.computer.org/csdl/journal/ts" target="_blank">Transactions on Software Engineering</a>.
+    🏆 <a href="https://detektra.ai/" target="_blank">Detektra</a> received an NSERC Idea to Innovation (I2I) grant.
+    </td>
+  </tr>
+  <tr>
+    <td style="vertical-align: top;">Jun,&nbsp;2025</td>
+    <td>
+    🚀 My advisor Dr. Ali Mesbah and I founded <a href="https://detektra.ai/" target="_blank">Detektra</a>, to turn our research on E2E testing into a product.
+    </td>
+  </tr>
+  <tr>
+    <td style="vertical-align: top;">Jun,&nbsp;2025</td>
+    <td>
+    📄 Our preprint <a href="https://arxiv.org/abs/2506.04161" target="_blank">VISCA</a> is out on arXiv.
+    </td>
+  </tr>
+  <tr>
+    <td style="vertical-align: top;">Apr,&nbsp;2025</td>
+    <td>
+    🎙️ I gave a talk at <a href="https://conf.researchr.org/home/icse-2025" target="_blank">ICSE 2025</a> on <a href="https://www.computer.org/csdl/proceedings-article/icse/2025/056900a678/251mGE6xELC" target="_blank">AutoE2E</a>.
     </td>
   </tr>
   <tr>
     <td style="vertical-align: top;">Jan,&nbsp;2025</td>
     <td>
-    🎉🎉 Our paper <a href="https://www.computer.org/csdl/proceedings-article/icse/2025/056900a678/251mGE6xELC" target="_blank">Flakidock</a> got accepted at <a href="https://conf.researchr.org/home/icse-2025" target="_blank">ICSE 2025</a>!
+    🧑🏻‍💻 I was invited to review articles for <a href="https://www.computer.org/csdl/journal/ts" target="_blank">Transactions on Software Engineering</a>.
+    </td>
+  </tr>
+  <tr>
+    <td style="vertical-align: top;">Jan,&nbsp;2025</td>
+    <td>
+    🎉🎉 Our paper <a href="https://www.computer.org/csdl/proceedings-article/icse/2025/056900a774/251mHFJwMwg" target="_blank">Flakidock</a> got accepted at <a href="https://conf.researchr.org/home/icse-2025" target="_blank">ICSE 2025</a>!
     </td>
   </tr>
   <tr>
@@ -52,12 +76,10 @@ I am a Ph.D. candidate in Computer Software Engineering from University of Briti
 
 ---
 
-<p style="margin-top: 30px">Below is a list of my current and inactive projects.</p>
+### Projects
+{% assign research = site.data.projects | where_exp: "project", "project.side == nil" %}
+{% include projects.html data=research %}
 
-### Current Projects
-{% assign current = site.data.projects | where_exp: "project", "project.end == nil" %}
-{% include projects.html data=current %}
-
-### Inactive Projects
-{% assign inactive = site.data.projects | where_exp: "project", "project.end != nil" %}
-{% include projects.html data=inactive %}
+### Side Projects
+{% assign side = site.data.projects | where_exp: "project", "project.side" %}
+{% include projects.html data=side %}

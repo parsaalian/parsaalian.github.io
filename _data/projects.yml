@@ -1,3 +1,16 @@
+- name: Detektra
+  id: detektra
+  start: 2025
+  end: 2026
+  description: While working on AutoE2E, I saw how far fully automated end-to-end testing still was from what engineers need. In June 2025, my advisor Dr. Ali Mesbah and I founded <a href="https://detektra.ai/" target="_blank">Detektra</a> to close that gap. It is an autonomous QA engineer that explores a web app like a real user, writes end-to-end tests, and explains the bugs it finds. It started from what we learned in AutoE2E and went well past it. I led its technical development, and the product for most of that time. I designed the core approach for discovering and generating tests, the distributed engine that runs it across workers on a durable job queue, and the multi-tenant web application and its infrastructure.
+  impact: Detektra received an NSERC Idea to Innovation (I2I) grant.
+
+- name: VISCA
+  id: visca
+  start: 2025
+  papers: visca
+  description: Can LLMs understand a web application better through its components than through its raw HTML? HTML, CSS and JavaScript carry little meaning that an LLM can use for tasks such as testing. In this work, we infer a hierarchical, component-based abstraction of each page, and show that it helps discover better end-to-end tests and cover more of an application's features.
+
 - name: AutoE2E
   id: autoe2e
   start: 2024
@@ -10,6 +23,12 @@
   end: 2024
   papers: formnexus
   description: How can we automatically generate E2E test cases for web forms? In this work, we use the notion of constraints to understand the relationship of different elements in the web forms and generate test cases based on the inferred constraints.
+
+- name: Valet
+  id: valet
+  start: 2026
+  side: true
+  description: I realized I was spending more time organizing my to-do list than doing what was on it. Valet is a personal assistant that knows your tasks and suggests what to do next based on your context, such as your energy level and where you are. The goal is software that helps me get things done, not just keep track of them. I built it in two months with coding agents working from written contracts.
 
 # # - name: PL & ML
 # #   id: plml
