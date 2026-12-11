@@ -28,7 +28,7 @@
   id: valet
   start: 2026
   side: true
-  description: I realized I was spending more time organizing my to-do list than doing what was on it. Valet is a personal assistant that knows your tasks and suggests what to do next based on your context, such as your energy level and where you are. The goal is software that helps me get things done, not just keep track of them. I built it in two months with coding agents working from written contracts.
+  description: I realized I was spending more time organizing my to-do list than doing what was on it. Valet is a personal assistant that knows your tasks and suggests what to do next based on your context, such as your energy level and where you are. The goal is software that helps me get things done, not just keep track of them. I built it in two months with coding agents working from written contracts. The code is <a href="https://github.com/parsaalian/valet" target="_blank">on GitHub</a>.
 
 # # - name: PL & ML
 # #   id: plml
